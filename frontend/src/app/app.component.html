@@ -1,0 +1,403 @@
+<!-- Navigation -->
+<nav class="navbar" [class.fixed]="isNavFixed">
+  <div class="nav-container">
+    <a class="nav-logo" (click)="scrollTo('hero')">
+      <span class="logo-text">M</span>
+      <span class="logo-name">okhtar</span>
+    </a>
+    
+    <button class="mobile-toggle" (click)="toggleMobileMenu()">
+      <span [class.open]="mobileMenuOpen"></span>
+    </button>
+    
+    <ul class="nav-links" [class.active]="mobileMenuOpen">
+      <li><a (click)="scrollTo('about')" [class.active]="activeSection === 'about'">À propos</a></li>
+      <li><a (click)="scrollTo('skills')" [class.active]="activeSection === 'skills'">Compétences</a></li>
+      <li><a (click)="scrollTo('experience')" [class.active]="activeSection === 'experience'">Expériences</a></li>
+      <li><a (click)="scrollTo('projects')" [class.active]="activeSection === 'projects'">Projets</a></li>
+      <li><a (click)="scrollTo('certifications')" [class.active]="activeSection === 'certifications'">Certifications</a></li>
+      <li><a (click)="scrollTo('contact')" class="nav-btn">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="hero" class="hero">
+  <div class="hero-bg">
+    <div class="hero-gradient"></div>
+    <div class="hero-particles"></div>
+  </div>
+  <div class="hero-content container">
+    <div class="hero-text">
+      <p class="hero-greeting animate-fadeInUp">Bonjour, je suis</p>
+      <h1 class="hero-name animate-fadeInUp">{{ profile.name || 'Mokhtar Saanoun' }}</h1>
+      <div class="hero-title">
+        <span class="typed-text">{{ typedText }}</span>
+        <span class="cursor">|</span>
+      </div>
+      <p class="hero-description animate-fadeInUp">
+        Passionné par l'IA générative et les solutions innovantes basées sur les données.
+      </p>
+      <div class="hero-buttons animate-fadeInUp">
+        <a (click)="scrollTo('contact')" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Me contacter
+        </a>
+        <a href="{{ profile.github }}" target="_blank" class="btn btn-outline">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual animate-float">
+      <div class="hero-avatar">
+        <div class="avatar-glow"></div>
+        <div class="avatar-ring"></div>
+        <div class="avatar-initials">MS</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator" (click)="scrollTo('about')">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section about">
+  <div class="container">
+    <div class="section-title">
+      <h2>À propos de moi</h2>
+      <p>Mon parcours en intelligence artificielle et data science</p>
+    </div>
+    
+    <div class="about-content">
+      <div class="about-info glass-card">
+        <p class="about-bio">{{ profile.bio }}</p>
+        
+        <div class="about-details">
+          <div class="detail-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>{{ profile.location }}</span>
+          </div>
+          <div class="detail-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>{{ profile.email }}</span>
+          </div>
+          <div class="detail-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>{{ profile.phone }}</span>
+          </div>
+        </div>
+        
+        <div class="about-links">
+          <a href="{{ profile.linkedin }}" target="_blank" class="social-link linkedin">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="{{ profile.github }}" target="_blank" class="social-link github">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="education-card glass-card" *ngIf="education.length > 0">
+        <h3>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+          Formation
+        </h3>
+        <div class="education-item" *ngFor="let edu of education">
+          <span class="edu-period">{{ edu.period }}</span>
+          <h4>{{ edu.institution }}</h4>
+          <p>{{ edu.degree }}</p>
+          <span class="edu-spec">{{ edu.specialization }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="section skills">
+  <div class="container">
+    <div class="section-title">
+      <h2>Compétences</h2>
+      <p>Technologies et outils que je maîtrise</p>
+    </div>
+    
+    <div class="skills-grid">
+      <!-- Programming -->
+      <div class="skill-category glass-card">
+        <h3>
+          <span class="skill-icon">💻</span>
+          Langages
+        </h3>
+        <div class="skills-list">
+          <div class="skill-item" *ngFor="let skill of skills.programming">
+            <div class="skill-info">
+              <span class="skill-name">{{ skill.name }}</span>
+              <span class="skill-level">{{ skill.level }}%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" [style.width.%]="skill.level"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- AI/ML -->
+      <div class="skill-category glass-card">
+        <h3>
+          <span class="skill-icon">🤖</span>
+          IA & Machine Learning
+        </h3>
+        <div class="skills-list">
+          <div class="skill-item" *ngFor="let skill of skills.ai_ml">
+            <div class="skill-info">
+              <span class="skill-name">{{ skill.name }}</span>
+              <span class="skill-level">{{ skill.level }}%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" [style.width.%]="skill.level"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Frameworks -->
+      <div class="skill-category glass-card">
+        <h3>
+          <span class="skill-icon">🛠️</span>
+          Frameworks
+        </h3>
+        <div class="skills-list">
+          <div class="skill-item" *ngFor="let skill of skills.frameworks">
+            <div class="skill-info">
+              <span class="skill-name">{{ skill.name }}</span>
+              <span class="skill-level">{{ skill.level }}%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" [style.width.%]="skill.level"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Tools -->
+      <div class="skill-category glass-card">
+        <h3>
+          <span class="skill-icon">⚙️</span>
+          Outils
+        </h3>
+        <div class="skills-list">
+          <div class="skill-item" *ngFor="let skill of skills.tools">
+            <div class="skill-info">
+              <span class="skill-name">{{ skill.name }}</span>
+              <span class="skill-level">{{ skill.level }}%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" [style.width.%]="skill.level"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Languages -->
+    <div class="languages-section">
+      <h3>🌍 Langues</h3>
+      <div class="languages-list">
+        <div class="language-item glass-card" *ngFor="let lang of skills.languages">
+          <span class="lang-name">{{ lang.name }}</span>
+          <span class="lang-level">{{ lang.level }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="section experience">
+  <div class="container">
+    <div class="section-title">
+      <h2>Expériences</h2>
+      <p>Mon parcours professionnel et mes réalisations</p>
+    </div>
+    
+    <div class="timeline">
+      <div class="timeline-item glass-card" *ngFor="let exp of experience; let i = index">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-period">{{ exp.period }}</span>
+          <h3>{{ exp.title }}</h3>
+          <h4>{{ exp.company }}</h4>
+          <p>{{ exp.description }}</p>
+          <div class="timeline-tags">
+            <span class="tag" *ngFor="let tech of exp.technologies">{{ tech }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="section projects">
+  <div class="container">
+    <div class="section-title">
+      <h2>Projets</h2>
+      <p>Quelques-uns de mes projets en IA et Data Science</p>
+    </div>
+    
+    <div class="projects-grid">
+      <div class="project-card glass-card" *ngFor="let project of projects">
+        <div class="project-type" [class]="project.type">{{ project.type === 'academic' ? '🎓 Académique' : '💼 Freelance' }}</div>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        <div class="project-tags">
+          <span class="tag" *ngFor="let tech of project.technologies">{{ tech }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="github-cta">
+      <a href="{{ profile.github }}" target="_blank" class="btn btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+        </svg>
+        Voir plus sur GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications Section -->
+<section id="certifications" class="section certifications">
+  <div class="container">
+    <div class="section-title">
+      <h2>Certifications</h2>
+      <p>Mes certifications et formations continues</p>
+    </div>
+    
+    <div class="certifications-grid">
+      <div class="certification-card glass-card" *ngFor="let cert of certifications">
+        <div class="cert-icon">🏆</div>
+        <h4>{{ cert.name }}</h4>
+        <p>{{ cert.issuer }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Contact</h2>
+      <p>Discutons de votre prochain projet</p>
+    </div>
+    
+    <div class="contact-content">
+      <div class="contact-info glass-card">
+        <h3>Restons en contact</h3>
+        <p>Je suis disponible pour des opportunités freelance, des postes à temps plein ou simplement pour discuter de projets innovants en IA.</p>
+        
+        <div class="contact-details">
+          <div class="contact-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>{{ profile.email }}</span>
+          </div>
+          <div class="contact-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>{{ profile.phone }}</span>
+          </div>
+          <div class="contact-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>{{ profile.location }}</span>
+          </div>
+        </div>
+        
+        <div class="contact-social">
+          <a href="{{ profile.linkedin }}" target="_blank" class="social-btn">LinkedIn</a>
+          <a href="{{ profile.github }}" target="_blank" class="social-btn">GitHub</a>
+        </div>
+      </div>
+      
+      <form class="contact-form glass-card" (submit)="submitContact(); $event.preventDefault()">
+        <div class="form-group">
+          <label for="name">Nom complet</label>
+          <input type="text" id="name" [(ngModel)]="contactForm.name" name="name" placeholder="Votre nom" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" [(ngModel)]="contactForm.email" name="email" placeholder="votre@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">Sujet</label>
+          <input type="text" id="subject" [(ngModel)]="contactForm.subject" name="subject" placeholder="Sujet de votre message">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" [(ngModel)]="contactForm.message" name="message" rows="5" placeholder="Votre message..." required></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary submit-btn" [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">Envoyer le message</span>
+          <span *ngIf="isSubmitting">Envoi en cours...</span>
+        </button>
+        
+        <div class="form-status success" *ngIf="contactStatus === 'success'">
+          ✅ Message envoyé avec succès !
+        </div>
+        <div class="form-status error" *ngIf="contactStatus === 'error'">
+          ❌ Veuillez remplir tous les champs obligatoires.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-text">M</span>
+        <span class="logo-name">okhtar Saanoun</span>
+      </div>
+      <p>&copy; 2025 Mokhtar Saanoun. Tous droits réservés.</p>
+      <div class="footer-links">
+        <a href="{{ profile.linkedin }}" target="_blank">LinkedIn</a>
+        <a href="{{ profile.github }}" target="_blank">GitHub</a>
+        <a href="mailto:{{ profile.email }}">Email</a>
+      </div>
+    </div>
+  </div>
+</footer>

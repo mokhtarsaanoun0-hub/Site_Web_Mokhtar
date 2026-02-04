@@ -1,0 +1,24 @@
+# Angular
+frontend/node_modules
+frontend/dist
+frontend/.angular
+frontend/.editorconfig
+frontend/.cache
+frontend/tmp
+
+# Python
+backend/venv
+backend/__pycache__
+backend/*.pyc
+backend/.env
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
